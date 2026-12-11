@@ -1,6 +1,8 @@
-# 卷宗审查工作台
+# 卷宗审查工作台 · 法律文书与证据审查
 
-面向卷宗审查人员的中文工作台。导入 PDF、Word 或卷宗 JSON，核定案由后，工作台把材料摘录挂到待证事实下。复核人可以回到来源位置、修订摘录、调整证据归属，并把审查结果导出为 Word 或 PDF。
+在法律案件的卷宗复核中，审查人可以导入 PDF、Word 或卷宗 JSON，核定案由，再将材料摘录关联到待证事实。复核时可以从摘录返回原文位置，修订引文、调整证据归属，并导出 Word 或 PDF 报告。
+
+This Chinese-language legal document review workbench links evidence excerpts to their sources. Reviewers can check a quotation against the original case file before exporting a report.
 
 ## 一份材料如何进入报告
 
