@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["case_id", "tasks"],
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "tasks": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "op", "document", "refs", "depends_on"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "op": {"enum": ["extract_document", "flag_unreadable", "compose_overview"]},
+          "document": {"type": ["string", "null"]},
+          "refs": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "depends_on": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    }
+  }
+}

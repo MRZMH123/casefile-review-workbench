@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DossierOverviewChunk",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["events"],
+  "properties": {
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["speaker", "actor", "action", "time_text", "place_text", "target", "amount_text", "citations", "mentions"],
+        "properties": {
+          "speaker": {"type": ["string", "null"], "minLength": 1},
+          "actor": {"type": ["string", "null"], "minLength": 1},
+          "action": {"type": ["string", "null"], "minLength": 1},
+          "time_text": {"type": ["string", "null"], "minLength": 1},
+          "place_text": {"type": ["string", "null"], "minLength": 1},
+          "target": {"type": ["string", "null"], "minLength": 1},
+          "amount_text": {"type": ["string", "null"], "minLength": 1},
+          "citations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["ref", "quote"],
+              "properties": {
+                "ref": {"type": "string", "minLength": 1},
+                "quote": {"type": "string", "minLength": 1}
+              }
+            }
+          },
+          "mentions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["ref", "start", "end", "text", "kind", "role", "basis"],
+              "properties": {
+                "ref": {"type": "string", "minLength": 1},
+                "start": {"type": "integer", "minimum": 0},
+                "end": {"type": "integer", "minimum": 1},
+                "text": {"type": "string", "minLength": 1},
+                "kind": {"type": "string", "enum": ["人员", "组织", "物品", "其他", "待定"]},
+                "role": {"type": "string", "minLength": 1},
+                "basis": {"type": "string", "minLength": 1}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

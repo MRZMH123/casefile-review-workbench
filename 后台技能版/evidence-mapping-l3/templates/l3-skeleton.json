@@ -1,0 +1,89 @@
+{
+  "_说明": "填空骨架。每个 E 都要出现一次：在 classifications 里恰好一条；在 admissibility 里恰好一条；在 mappings 里有至少一条，或在 mapping_waivers 里有一条理由。",
+  "_闭集": {
+    "type": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8"],
+    "element": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "F13", "F14", "F15", "F16", "F17", "F18", "F19", "F20", "F21"],
+    "scope": {
+      "always": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F13", "F18"],
+      "spouse_sued": ["F8"],
+      "guarantor_sued": ["F9", "F10", "F19"],
+      "joint_guarantee_claimed": ["F11", "F12"],
+      "revocation_claimed": ["F14", "F15"],
+      "debt_joinder_claimed": ["F16"],
+      "agency_claimed": ["F17"],
+      "multi_guarantor": ["F20"],
+      "max_amount_guarantee": ["F21"]
+    },
+    "_scope说明": "九个 scope 全部由程序从 facts 算，不用你填。判据：F8 看 parties 有无「配偶」且列为被告；F9/F10/F19 看 securities 有无人的担保（type 含「保证」，抵押质押不算）；F11/F12 再加「诉请里出现连带」；F14/F15 看答辩／证明对象有无撤销事由；F16 看有无「加入债务／共同偿还」类表述；F17 看有无「代签／无权代理」；F20 看同一 loan_id 是否两个以上保证人；F21 看有无最高额约定。",
+    "_要件速查": {
+      "F13": "合意的内容是不是借贷——名实不符、投资款、恋爱转账都归这一条",
+      "F14": "可撤销事由（欺诈／胁迫／显失公平／重大误解），抗辩，主张撤销方举证",
+      "F15": "撤销权有没有因除斥期间消灭（152 条：一年／九十日／五年）",
+      "F16": "第三人加入债务的意思表示；含混不清的按担保解释 36 条认定为保证",
+      "F17": "表见代理——前提是行为人以他人名义签约",
+      "F18": "必要共同诉讼当事人有没有到齐（诉讼要件，法院依职权）",
+      "F19": "保证范围及不及于原告主张的债权项；未约定按 691 条法定范围",
+      "F20": "共同保证的对外责任；699 条，未约定份额可请求任一人全额",
+      "F21": "最高额保证的债权是否已确定、是否在最高债权额内"
+    },
+    "k_id": ["K1", "K2", "K3", "K4", "K5", "K6", "K7", "K8"],
+    "grade": ["直接", "间接", "仅相关"],
+    "polarity": ["support", "against"],
+    "state": ["admissible", "corroboration_required", "excluded"],
+    "rule90_case": [
+      "当事人的陈述",
+      "无／限制民事行为能力人不相当证言",
+      "利害关系证人证言",
+      "存有疑点的视听资料、电子数据",
+      "无法与原件核对的复制件"
+    ]
+  },
+  "classifications": [
+    {
+      "evidence_id": "E01",
+      "type": "T2",
+      "sub": "借条",
+      "note": ""
+    }
+  ],
+  "admissibility": [
+    {
+      "evidence_id": "E01",
+      "state": "admissible",
+      "rule90_case": null,
+      "basis": ""
+    }
+  ],
+  "keys": [
+    {
+      "evidence_id": "E01",
+      "k_id": "K1",
+      "value": 300000,
+      "ref": "R01",
+      "subject": "L1",
+      "stated": true
+    }
+  ],
+  "mappings": [
+    {
+      "evidence_id": "E01",
+      "element": "F1",
+      "grade": "直接",
+      "polarity": "support",
+      "bridge": "",
+      "reason": "借条载明借款合意"
+    }
+  ],
+  "mapping_waivers": [
+    {
+      "evidence_id": "E25",
+      "element": null,
+      "reason": "另案裁判文书，属背景，不进要件映射"
+    },
+    {
+      "evidence_id": null,
+      "element": "F19",
+      "reason": "要件级弃映射示例（法律补位）：借条未约定保证范围。按民法典 691 条，未约定时范围包括主债权及其利息、违约金、损害赔偿金和实现债权的费用，由法律直接补齐，无需另行举证。理由少于 20 字会被 L12 打回；没有这种情形就整条删掉"
+    }
+  ]
+}

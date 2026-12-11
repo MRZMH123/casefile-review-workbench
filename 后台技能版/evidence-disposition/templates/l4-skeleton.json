@@ -1,0 +1,39 @@
+{
+  "_meta": {
+    "step": "07d",
+    "phase": "L4-disposition",
+    "producer": "model",
+    "created_at": "",
+    "inputs": [{"path": "07b_l2_props.json"}, {"path": "09_checks/l3.json"}],
+    "rule_version": "D-R1"
+  },
+  "case_type": "civil",
+  "actions": [
+    {
+      "action_id": "A01",
+      "gap_ids": ["I02"],
+      "type": "obtain_evidence",
+      "target": "原告",
+      "what": "调取原告同期银行取现记录",
+      "why": "现金 15 万元是否交付是 F2 交付要件的争点，被告明确否认，卷内无取现记录",
+      "ref": "R70",
+      "deadline": "15 日",
+      "acceptance": "取现记录能覆盖 15 万元且时间与借条落款吻合；无法调取的，申请交付现场在场人出庭",
+      "blocking": false,
+      "status": "draft"
+    }
+  ],
+  "risk_records": [
+    {
+      "gap_id": "I01",
+      "reason": "笔迹鉴定已作出，结论为倾向性认定，未达确定结论，卷内无同期比对样本可补充",
+      "consequence": "签名真伪不明，不利后果由主张该借条效力的举证方承担"
+    }
+  ],
+  "none_records": [
+    {
+      "gap_id": "F14",
+      "reason": "本案无人主张撤销，属不适用要件，无需处理"
+    }
+  ]
+}

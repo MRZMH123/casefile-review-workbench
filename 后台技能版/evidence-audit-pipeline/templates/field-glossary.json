@@ -1,0 +1,306 @@
+{
+  "_meta": {
+    "purpose": "字段中文词典。三个用途：① 生成《字段对照说明》第九节总索引；② 覆盖自检（三层 JSON 里出现的字段必须在此有记录）；③ 跨案例复用。",
+    "rule": "只收字段名，不收值。字段增删由 gen_rule_table.py 决定，本文件只负责给每个字段一个中文名。新增字段必须同步补进这里，否则 --check 会报缺。",
+    "version": "1.0",
+    "scope": "民间借贷",
+    "generated_by": "scripts/gen_field_guide.py"
+  },
+  "groups": [
+    {
+      "id": "run",
+      "cn": "运行标识",
+      "section": "读之前",
+      "fields": ["run", "run_id", "rule_version", "mode"]
+    },
+    {
+      "id": "docs",
+      "cn": "文书／种类／取代关系",
+      "section": "一",
+      "fields": ["documents", "doc_id", "doc_type", "supersedes", "name"]
+    },
+    {
+      "id": "carriers",
+      "cn": "载体／形态／说明",
+      "section": "一",
+      "fields": ["carriers", "carrier_id", "carrier_type", "note"]
+    },
+    {
+      "id": "refs",
+      "cn": "出处编号／页码／原文／总表",
+      "section": "一",
+      "fields": ["refs", "ref_id", "page", "quote", "ref"]
+    },
+    {
+      "id": "case",
+      "cn": "案号／案由／法院／立案日／总页",
+      "section": "二",
+      "fields": ["case", "docket_no", "cause", "court", "filed_at", "page_total"]
+    },
+    {
+      "id": "claims",
+      "cn": "诉请各栏",
+      "section": "二",
+      "fields": ["claims", "claim_id", "kind", "item", "amount", "calc", "stated_in", "by"]
+    },
+    {
+      "id": "parties",
+      "cn": "当事人／称法／身份要素",
+      "section": "二",
+      "fields": ["parties", "party_id", "names", "value", "identity_tokens"]
+    },
+    {
+      "id": "roles",
+      "cn": "诉讼身份／实体身份",
+      "section": "二",
+      "fields": ["procedural_roles", "substantive_role"]
+    },
+    {
+      "id": "stated",
+      "cn": "职业／关系／到庭",
+      "section": "二",
+      "fields": ["occupation_stated", "relation_stated", "appearance_stated"]
+    },
+    {
+      "id": "agent",
+      "cn": "代理人及授权",
+      "section": "二",
+      "fields": ["agent", "authority"]
+    },
+    {
+      "id": "loans",
+      "cn": "借款编号／日期／**借条金额**",
+      "section": "三",
+      "fields": ["loans", "loan_id", "agreed_at", "agreed_amount"]
+    },
+    {
+      "id": "loans2",
+      "cn": "期限／用途／凭证形式",
+      "section": "三",
+      "fields": ["due_date", "purpose_stated", "writing_type"]
+    },
+    {
+      "id": "loans_old",
+      "cn": "差额／理由／旧结清字段",
+      "section": "三、八",
+      "fields": ["delta", "delta_reason", "closed_at", "closed_note"]
+    },
+    {
+      "id": "deliveries",
+      "cn": "交付编号／日期／**实交额**",
+      "section": "三",
+      "fields": ["deliveries", "delivery_id", "occurred_at"]
+    },
+    {
+      "id": "deliveries2",
+      "cn": "方式／付款／收款／关系／附言",
+      "section": "三",
+      "fields": ["method", "payer", "payee", "payer_relation", "memo"]
+    },
+    {
+      "id": "delivery_status",
+      "cn": "三态／依据／旧字段",
+      "section": "三",
+      "fields": ["status", "status_basis", "asserted_only"]
+    },
+    {
+      "id": "delivery_who",
+      "cn": "谁主张／谁否认／资金来源／出处",
+      "section": "三",
+      "fields": ["asserted_by", "denied_by", "funding_source", "funding_ref"]
+    },
+    {
+      "id": "repayments",
+      "cn": "还款各栏",
+      "section": "三",
+      "fields": ["repayments", "repayment_id", "paid_at"]
+    },
+    {
+      "id": "allocations",
+      "cn": "归属／**明示或推定**",
+      "section": "三",
+      "fields": ["allocations", "allocation_id", "basis"]
+    },
+    {
+      "id": "interest",
+      "cn": "利息各栏",
+      "section": "三",
+      "fields": ["interest_agreements", "ia_id", "rate_stated", "rate_monthly", "is_capitalized", "capitalized_note"]
+    },
+    {
+      "id": "securities",
+      "cn": "担保各栏",
+      "section": "三",
+      "fields": ["securities", "sec_id", "type", "guarantor_party_id"]
+    },
+    {
+      "id": "guarantee_mode",
+      "cn": "**保证方式／期间**（空则法定推定）",
+      "section": "三",
+      "fields": ["mode_stated", "period_stated"]
+    },
+    {
+      "id": "settlements",
+      "cn": "结清文书／**性质**／处理哪几笔",
+      "section": "四",
+      "fields": ["settlements", "settlement_id", "settle_kind", "settled_loan_ids"]
+    },
+    {
+      "id": "settlement_amount",
+      "cn": "载明额／**写没写数**／范围",
+      "section": "四",
+      "fields": ["closed_amount", "amount_stated", "settled_scope"]
+    },
+    {
+      "id": "supersede",
+      "cn": "换条三指针",
+      "section": "四",
+      "fields": ["successor_loan_id", "supersedes_loan", "supersedes_doc"]
+    },
+    {
+      "id": "derived_basic",
+      "cn": "结果／算式",
+      "section": "五",
+      "fields": ["v", "formula"]
+    },
+    {
+      "id": "derived_loan",
+      "cn": "逐笔各数",
+      "section": "五",
+      "fields": ["actual_received", "gap", "gap_reason", "gap_explained", "repaid_allocated"]
+    },
+    {
+      "id": "derived_sum",
+      "cn": "三种口径合计",
+      "section": "五",
+      "fields": ["agreed_sum", "delivered_sum", "certified_sum"]
+    },
+    {
+      "id": "derived_sum2",
+      "cn": "仅主张／有争议／未证成",
+      "section": "五",
+      "fields": ["asserted_only_sum", "disputed_sum", "unproven_sum"]
+    },
+    {
+      "id": "derived_gap",
+      "cn": "两差／解释／结论",
+      "section": "五",
+      "fields": ["balance_total", "gap_book", "gap_evidenced", "explained", "verdict"]
+    },
+    {
+      "id": "derived_claim",
+      "cn": "本诉／反诉标的额",
+      "section": "五",
+      "fields": ["claim_total", "counterclaim_total"]
+    },
+    {
+      "id": "derived_cap",
+      "cn": "上限／为何不可算／禁令",
+      "section": "五",
+      "fields": ["cap", "reason", "forbidden"]
+    },
+    {
+      "id": "derived_alloc",
+      "cn": "抵充结果",
+      "section": "五",
+      "fields": ["allocation_result", "computable", "uncomputable"]
+    },
+    {
+      "id": "closure",
+      "cn": "结清五态及明细",
+      "section": "五",
+      "fields": ["closure", "state", "why", "detail", "docs", "crosscheck"]
+    },
+    {
+      "id": "closure_cross",
+      "cn": "交叉核对两数",
+      "section": "五",
+      "fields": ["priced_sum", "repay_allocated"]
+    },
+    {
+      "id": "closure_summary",
+      "cn": "计数／份数／提示",
+      "section": "五",
+      "fields": ["closure_summary", "counts", "settlements_recorded", "warning", "priced", "refinanced", "unpriced", "open"]
+    },
+    {
+      "id": "identity",
+      "cn": "归一判断",
+      "section": "六",
+      "fields": ["identity_checks", "matched_tokens", "conflict_tokens", "missing_tokens"]
+    },
+    {
+      "id": "identity_target",
+      "cn": "判断对象／称法／影响",
+      "section": "六",
+      "fields": ["target", "entity", "id", "path", "impact"]
+    },
+    {
+      "id": "evidence",
+      "cn": "证据目录",
+      "section": "七",
+      "fields": ["evidence_items", "evidence_id", "evidence_no", "prove_object_stated"]
+    },
+    {
+      "id": "mappings",
+      "cn": "指向／三档／推理桥",
+      "section": "七",
+      "fields": ["mappings", "grade", "bridge"]
+    },
+    {
+      "id": "assertions",
+      "cn": "主张／**自认**",
+      "section": "七",
+      "fields": ["assertions", "value_stated", "is_admission"]
+    },
+    {
+      "id": "conflicts",
+      "cn": "争点／类型／程度",
+      "section": "七",
+      "fields": ["conflicts", "severity"]
+    },
+    {
+      "id": "gates",
+      "cn": "闸门",
+      "section": "七",
+      "fields": ["gates", "gate_id", "finding", "unresolved"]
+    },
+    {
+      "id": "carrier_review",
+      "cn": "载体核对",
+      "section": "七",
+      "fields": ["carrier_review"]
+    },
+    {
+      "id": "alias_date",
+      "cn": "认不出的称法／日期问题",
+      "section": "七",
+      "fields": ["unresolved_alias", "date_issues", "affects"]
+    },
+    {
+      "id": "duplicate",
+      "cn": "同额查重",
+      "section": "七",
+      "fields": ["duplicate_checks"]
+    },
+    {
+      "id": "open_items",
+      "cn": "未决事项",
+      "section": "七",
+      "fields": ["open_items", "handling"]
+    },
+    {
+      "id": "sum_check",
+      "cn": "**已停用**，遗留输出",
+      "section": "八",
+      "fields": ["sum_check", "groups", "a", "b", "equal", "sum"]
+    }
+  ],
+  "optional_fields": {
+    "_why": "本案 JSON 里没有、但字段确实存在的（空数组的子字段）。--check 不报缺，索引里仍列出，因为读的人下次可能见到。",
+    "fields": [
+      "same_amount", "members", "is_parallel", "is_split", "is_repay_as_new",
+      "successor", "settle_note", "case_no", "seq"
+    ]
+  }
+}

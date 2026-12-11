@@ -1,0 +1,8 @@
+中文和英文 OCR 使用 PyPI 官方 rapidocr-onnxruntime 1.4.4 随包的 ONNX 文件。
+https://pypi.org/project/rapidocr-onnxruntime/1.4.4/
+该版本 wheel 的 SHA-256：971d7d5f223a7a808662229df1ef69893809d8457d834e6373d3854bc1782cbf
+
+检测模型 ch_PP-OCRv4_det_infer.onnx、方向模型 ch_ppocr_mobile_v2.0_cls_infer.onnx、识别模型 ch_PP-OCRv4_rec_infer.onnx 源于 PaddleOCR；RapidOCR 提供适配和转换后的模型。
+许可证来源：
+https://github.com/RapidAI/RapidOCR/blob/14d12ff9cc7f7c8354871e49811bd9fbde4860b0/LICENSE
+https://github.com/PaddlePaddle/PaddleOCR/blob/dab3fe35379033fdcb2d0e9572fac0b36c9a9ebf/LICENSE

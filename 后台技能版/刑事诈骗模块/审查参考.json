@@ -1,0 +1,70 @@
+{
+  "checked": "2026-12-04",
+  "sources": {
+    "law": {
+      "title": "中华人民共和国刑法",
+      "section": "第二百六十六条",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_890f1333b6284c3cbb225c3cd2647c4b.html"
+    },
+    "procedure": {
+      "title": "中华人民共和国刑事诉讼法",
+      "section": "第五十条、第五十五条、第五十六条",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html"
+    },
+    "electronic": {
+      "title": "关于办理刑事案件收集提取和审查判断电子数据若干问题的规定",
+      "section": "第二十二至二十五条",
+      "url": "https://www.court.gov.cn/fabu/xiangqing/26431.html"
+    },
+    "cases": {
+      "title": "最高人民法院公布诈骗犯罪典型案例",
+      "section": "案例十、十一",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/16206.html"
+    }
+  },
+  "nodes": {
+    "G01": {
+      "references": [
+        "electronic",
+        "cases"
+      ],
+      "note": "案例十可用于讨论参与者与实际分工。网络身份需对照具体操作材料。"
+    },
+    "G02": {
+      "references": [
+        "law",
+        "cases"
+      ],
+      "note": "案例十一可用于讨论借款说法与抵押材料真伪。"
+    },
+    "G03": {
+      "references": [
+        "law",
+        "cases"
+      ],
+      "note": "案例十可用于拆分交易表述、出资人的认识与实际交付。"
+    },
+    "G04": {
+      "references": [
+        "procedure",
+        "cases"
+      ],
+      "note": "案例十按不同参与人、时间与交付分别列示。"
+    },
+    "G05": {
+      "references": [
+        "procedure",
+        "cases"
+      ],
+      "note": "案例十区分交付时的财产数额与审理中的退赔。"
+    },
+    "G06": {
+      "references": [
+        "law",
+        "procedure",
+        "cases"
+      ],
+      "note": "案例十一可用于讨论抵押材料和融资说法，卷内真实履约因素仍需单列。"
+    }
+  }
+}

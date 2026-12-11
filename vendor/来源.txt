@@ -1,0 +1,4 @@
+旧版 Word 正文解析组件 doc-text 0.1.0（MIT，许可证随 wheel 收录）。
+上游 https://github.com/wuyak/doc-text/tree/424576841918b7e5e34964321265f1025ca4e39d
+源码归档 SHA-256 d3ef5ec7728955c4444a6fed66df228bc9cd21d2660febe6c166ed36b9501d41
+wheel SHA-256 28b51e7f64bc5c2e046b609fc06d97da7d1e137cbc93b531254e0e6e2ac39d5a

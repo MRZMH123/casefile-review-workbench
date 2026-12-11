@@ -1,0 +1,35 @@
+.report-paper { margin: 0 auto; max-width: 65rem; color: #202020; font-family: SimSun, "Songti SC", serif; }
+.report-paper h1, .report-paper h2, .report-paper h3 { font-family: SimHei, "Microsoft YaHei", sans-serif; line-height: 1.4; break-after: avoid; }
+.report-paper h1 { font-size: 24px; text-align: center; margin: 1em 0 .5em; }
+.report-paper .paper-meta { text-align: center; margin: 0 0 1.5em; }
+.report-paper h2 { font-size: 20px; margin: 1.3em 0 .5em; }
+.report-paper h3 { font-size: 16px; margin: .9em 0 .3em; }
+.report-paper p { margin: .5em 0; white-space: pre-line; overflow-wrap: anywhere; }
+.report-paper table, .review-section table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px; }
+.report-paper :is(th,td), .review-section :is(th,td) { padding: .45em .6em; border: 1px solid #aaa; text-align: left; vertical-align: top; white-space: pre-line; overflow-wrap: anywhere; line-height: 1.45; }
+.report-paper th, .review-section th { background: #f0f0f0; color: #202020; font-family: SimHei, "Microsoft YaHei", sans-serif; }
+.review-section { margin-top: 1.5rem; }
+.review-section h4 { margin-bottom: .5rem; }
+.review-scroll { overflow-x: auto; }
+.review-section table { min-width: 620px; }
+.review-section th:first-child { width: 6%; }
+.review-section th:nth-child(2) { width: 20%; }
+.review-section th:nth-child(3) { width: 30%; }
+.review-section th:last-child { width: 15%; }
+.review-section details.entry { padding: .3em .5em; }
+.review-section td .secondary { font-size: .88rem; padding: .35em .6em; }
+.export-controls { flex-wrap: wrap; }
+@page { size: letter; margin: 18mm; }
+@media print {
+  body { background: white !important; margin: 0; }
+  body:has(#reportContent) :is(header,.rail,.skip,#status,.section-head,[data-panel]:not([data-panel="3"]),#reportContent > details) { display: none !important; }
+  .layout, #workspace, [data-panel="3"], [data-panel="3"] .sheet, #reportContent { display: block !important; padding: 0 !important; margin: 0 !important; border: 0 !important; box-shadow: none !important; min-height: 0; }
+  .report-paper { max-width: none; font-size: 10pt; }
+  .report-paper h1 { font-size: 18pt; }
+  .report-paper h2 { font-size: 14pt; }
+  .report-paper h3 { font-size: 11pt; }
+  .report-paper table { font-size: 8.5pt; }
+  .report-paper thead { display: table-header-group; }
+  .report-paper tr { break-inside: avoid; }
+  .report-paper th { print-color-adjust: exact; }
+}

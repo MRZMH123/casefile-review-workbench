@@ -1,0 +1,94 @@
+{
+  "@context": {
+    "@vocab": "urn:lawagent:evidence:",
+    "id": "@id"
+  },
+  "@graph": [
+    {
+      "id": "G01",
+      "label": "行为与主体归属",
+      "feature": "实名登记、指认与案发时实际操作",
+      "action": "核对对应时段的设备、登录或辨认材料",
+      "relations": [
+        "支持",
+        "反驳",
+        "背景"
+      ],
+      "rules": [
+        "source-scope"
+      ]
+    },
+    {
+      "id": "G02",
+      "label": "陈述内容及客观真伪",
+      "feature": "具体陈述与同期客观事实",
+      "action": "对照原话与同期机构或平台记录",
+      "relations": [
+        "支持",
+        "反驳",
+        "背景"
+      ],
+      "rules": [
+        "source-scope"
+      ]
+    },
+    {
+      "id": "G03",
+      "label": "认识与处分联系",
+      "feature": "交付原因及相反原因",
+      "action": "核对该次交付的原因和同期往来",
+      "relations": [
+        "支持",
+        "反驳",
+        "背景"
+      ],
+      "rules": [
+        "source-scope"
+      ]
+    },
+    {
+      "id": "G04",
+      "label": "财产处分",
+      "feature": "指令、成功转账、现金或实物交接",
+      "action": "核对交付记录、双方和状态",
+      "relations": [
+        "支持",
+        "反驳",
+        "背景"
+      ],
+      "rules": [
+        "source-scope",
+        "transaction-reference"
+      ]
+    },
+    {
+      "id": "G05",
+      "label": "取得与损失口径",
+      "feature": "入账、转出、冻结、追回、实际返还",
+      "action": "逐笔对照到账和返还凭证",
+      "relations": [
+        "支持",
+        "反驳",
+        "背景"
+      ],
+      "rules": [
+        "source-scope",
+        "transaction-reference"
+      ]
+    },
+    {
+      "id": "G06",
+      "label": "非法占有目的相关事实",
+      "feature": "取得前后行为、真实履行和经营风险等解释",
+      "action": "核对事前履约条件、实际履行及资金用途",
+      "relations": [
+        "支持",
+        "反驳",
+        "背景"
+      ],
+      "rules": [
+        "source-scope"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="导入脱敏卷宗，校核逐页证据并导出审查清单。">
+  <title>卷宗审查工作台</title>
+  <link rel="stylesheet" href="/assets/styles.css?v=particle-intro-1">
+  <link rel="stylesheet" href="/assets/report.css?v=1">
+  <script defer src="/assets/intro.js?v=browser-session-1"></script>
+  <script type="module" src="/assets/app.js?v=case-originals-2"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">跳到工作区</a>
+  <header class="masthead">
+    <div class="brand"><span class="seal" aria-hidden="true">卷</span><h1>卷宗审查工作台</h1></div>
+    <div class="tools">
+      <span class="health" id="healthState" aria-live="polite">连接中</span>
+      <details class="access">
+        <summary>访问设置</summary>
+        <div class="access-panel">
+          <label class="field" for="authToken">服务访问令牌
+            <input type="password" id="authToken" autocomplete="off" spellcheck="false" placeholder="本机模式可留空">
+          </label>
+          <p class="quiet">团队部署时填写管理员提供的工作台令牌。</p>
+        </div>
+      </details>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="rail">
+      <nav aria-label="审查步骤">
+        <h2 class="rail-title">审查步骤</h2>
+        <ol class="steps">
+          <li><button type="button" data-step="0" aria-current="step"><span class="step-number" aria-hidden="true">01</span><span>导入卷宗</span></button></li>
+          <li><button type="button" data-step="1"><span class="step-number" aria-hidden="true">02</span><span>拆解任务</span></button></li>
+          <li><button type="button" data-step="2"><span class="step-number" aria-hidden="true">03</span><span>审查证据</span></button></li>
+          <li><button type="button" data-step="3"><span class="step-number" aria-hidden="true">04</span><span>查看清单</span></button></li>
+        </ol>
+      </nav>
+      <div class="rail-foot">
+        <p class="rail-title">当前卷宗</p><p id="caseMeta">尚未导入</p>
+        <p class="notice-foot">智能辅助，仅供参考</p>
+      </div>
+    </aside>
+    <main id="workspace" tabindex="-1">
+      <section data-panel="0" aria-labelledby="import-title">
+        <div class="section-head">
+          <div><h2 id="import-title">导入卷宗</h2><p>导入后由 AI 识别案由，核对原文并确认后进入任务拆解。</p></div>
+          <button type="button" class="primary" id="goPlan">确认案由并进入任务拆解</button>
+        </div>
+        <div class="import-grid">
+          <section class="sheet" aria-labelledby="materials-title">
+            <div class="sheet-head"><h3 id="materials-title">卷宗材料</h3></div>
+            <div class="sheet-body">
+              <div class="import-actions">
+                <div class="sample-picker">
+                  <label for="sampleType" class="caption">虚构示例</label>
+                  <div class="controls">
+                    <select id="sampleType">
+                      <option value="loan">民间借贷纠纷</option>
+                      <option value="driving">危险驾驶罪</option>
+                    </select>
+                    <button class="secondary" type="button" id="loadSample">载入示例</button>
+                  </div>
+                </div>
+                <label class="file-button secondary"><input type="file" id="caseFile" multiple><span>导入 Word、PDF 或 JSON</span></label>
+              </div>
+              <p class="import-help">工作台按内容识别 Word（.docx、.doc）、PDF 和 JSON 材料，可多选组成一卷。工作台导出的整卷 JSON 请单独选择。每份最多 64 MiB，导入成功后替换当前草稿。</p>
+              <p class="import-help">请使用脱敏材料。工作台将部分原文发送给模型识别案由。PDF 扫描页在本机识别，请保留原件以便核对。</p>
+              <div class="source-heading"><h4>材料预览</h4><button class="secondary" type="button" id="downloadSource">下载此卷宗 JSON</button></div>
+              <div id="importNotes"></div>
+              <div id="sealImport" class="rows" aria-live="polite"></div>
+              <div id="pdfOriginals" class="rows" aria-label="核验 PDF 原件"></div>
+              <p id="legacyNote" class="quiet" hidden>旧版 Word（.doc）按文件存储顺序提取文字，修订和隐藏文字可能与 Word 显示的正文不同。可对照原件逐段校对。</p>
+              <div id="materialList" class="rows"></div>
+            </div>
+          </section>
+          <section class="sheet" aria-labelledby="case-title">
+            <div class="sheet-head"><h3 id="case-title">案由确认</h3></div>
+            <div class="sheet-body record-fields">
+              <label class="field" for="caseId">案件编号<input id="caseId" type="text" autocomplete="off"></label>
+              <label class="field" for="caseType">案由或罪名<input id="caseType" type="text" autocomplete="off"></label>
+              <p class="quiet" id="caseBasis" aria-live="polite">导入卷宗后显示识别依据。</p>
+              <button type="button" class="secondary" id="classify">重新识别案由</button>
+            </div>
+          </section>
+        </div>
+        <details class="previous">
+          <summary>打开已保存的案件</summary>
+          <div class="previous-body">
+            <label for="openCaseId" class="field">已保存的案件编号<input id="openCaseId" type="text" autocomplete="off"></label>
+            <button class="secondary" id="openCase" type="button">打开案件</button>
+          </div>
+        </details>
+      </section>
+      <section data-panel="1" aria-labelledby="plan-title" hidden>
+        <div class="section-head">
+          <div><h2 id="plan-title">拆解任务</h2><p>根据材料目录生成读卷顺序，确认计划后开始审查。</p></div>
+          <button class="primary" type="button" id="runReview">开始审查</button>
+        </div>
+        <div class="sheet">
+          <div class="sheet-head"><h3>读卷计划</h3><button class="secondary" type="button" id="generatePlan">生成任务计划</button></div>
+          <div class="sheet-body rows" id="planContent"></div>
+        </div>
+      </section>
+      <section data-panel="2" aria-labelledby="review-title" hidden>
+        <div class="section-head">
+          <div><h2 id="review-title">审查证据</h2><p>对照原文校核摘录，按待证事实调整证据归属。</p></div>
+          <button class="primary" type="button" id="goReport">查看审查清单</button>
+        </div>
+        <section class="sheet">
+          <div class="sheet-head"><h3>证据摘录</h3></div><div class="sheet-body" id="extractionContent"></div>
+        </section>
+        <section class="sheet">
+          <div class="sheet-head"><h3>证据归类</h3></div><div class="sheet-body" id="boardContent"></div>
+          <div class="sheet-body" id="sealBoard"></div>
+        </section>
+      </section>
+      <section data-panel="3" aria-labelledby="report-title" hidden>
+        <div class="section-head">
+          <div><h2 id="report-title">查看清单</h2><p>查看逐项审查意见和待核材料，按证据编号回查原文。</p></div>
+          <div class="controls export-controls">
+            <button class="primary" type="button" id="exportWord">导出 Word</button>
+            <button class="secondary" type="button" id="exportPdf">导出 PDF</button>
+            <button class="secondary" type="button" id="printReport">打印／另存 PDF</button>
+            <button class="secondary" type="button" id="downloadReport">导出 Markdown</button>
+          </div>
+        </div>
+        <div class="sheet"><div class="sheet-body report-body" id="reportContent"></div></div>
+      </section>
+      <p id="status" role="status" aria-live="polite" aria-atomic="true"></p>
+    </main>
+  </div>
+</body>
+</html>

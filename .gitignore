@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3*
+*.db
+*.key
+*.dpapi
+.env
+.env.*
+!.env.example
+服务配置/
+印章运行环境/
+实测报告/
+runs/

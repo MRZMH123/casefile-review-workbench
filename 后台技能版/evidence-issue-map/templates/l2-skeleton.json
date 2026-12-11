@@ -1,0 +1,124 @@
+{
+  "_meta": {
+    "step": "07b",
+    "phase": "L2-first-pass",
+    "producer": "model",
+    "created_at": "",
+    "inputs": [
+      {
+        "path": "06_facts.json"
+      }
+    ],
+    "rule_version": "P-R2"
+  },
+  "propositions": [
+    {
+      "prop_id": "P01",
+      "subject": "loan.L1",
+      "predicate": "loan.agreed_amount",
+      "value": 300000,
+      "value_detail": "借条载明叁拾万元整",
+      "asserted_by": "原告",
+      "stated_in": "DOC01 借条",
+      "ref": "R28",
+      "posture": "assert"
+    }
+  ],
+  "verdicts": [
+    {
+      "cmp_id": "CMP001",
+      "verdict": "real_conflict",
+      "mechanism": "写清差额从哪来：预扣利息／换条／口径差／真矛盾",
+      "reason": "不少于 15 字，且必须指向具体机制，写空话不算裁定",
+      "ref": "R01"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "I01",
+      "title": "写成人话，不出现编号",
+      "kind": "fact",
+      "cmp_ids": [
+        "CMP001"
+      ],
+      "prop_ids": [
+        "P01",
+        "P02"
+      ],
+      "element": "F1",
+      "resolution_path": "evidence",
+      "severity": "高",
+      "status": "open",
+      "admitted_part": null,
+      "disputed_part": null,
+      "note": "部分自认时，admitted_part 与 disputed_part 必须写数",
+      "burden_on": "P1",
+      "_burden_on": "写 party_id（P1、P2…）或 court，不写「原告」「被告」；角色按本诉身份判定",
+      "burden_split": [],
+      "_burden_split": "同一争点跨两类举证责任时才填：[{\"party\":\"P2\",\"scope\":\"时效期间已届满的基础事实\"},{\"party\":\"P1\",\"scope\":\"期间内有无中断事由\"}]",
+      "failure_mode": "strengthen",
+      "_failure_mode": "strengthen 可补证／unclear 真伪不明／na 不靠举证。burden_on=court 时只能 na",
+      "strengthen_note": "补什么：调哪份材料、找哪个证人、申请哪项鉴定",
+      "exhaust_note": "为什么补不上：鉴定已做／无其他书面材料／证人不能出庭（判 unclear 时必填）",
+      "presumption": "none",
+      "_presumption": "none／legal 法律推定／factual 事实推定",
+      "presumption_basis": null,
+      "_presumption_basis": "标 legal 时必填：推定规范（条文或约定条款）",
+      "conclusion_slot": "principal",
+      "_conclusion_slot": "principal 本金净额／interest 利息与费用／capacity 证据能力／elements 请求权是否成立／procedure 程序事项",
+      "conclusion_slot_extra": [],
+      "_conclusion_slot_extra": "一个争点影响多个结论位时填其余项，不得与主位重复",
+      "admission_exception": "none",
+      "_admission_exception": "none／identity 身份关系／public_interest 公共利益／false_claim 虚假诉讼嫌疑／multiple"
+    }
+  ],
+  "corroborations": [
+    {
+      "prop_ids": [
+        "P05",
+        "P06"
+      ],
+      "independent": false,
+      "sources": [
+        "R37",
+        "R18"
+      ],
+      "note": "独立性由程序算：来源不能全是起诉状答辩状，且不能有一方是自认"
+    }
+  ],
+  "procedural_matters": [
+    {
+      "item_id": "M01",
+      "type": "expert",
+      "status": "todo",
+      "ref": "R15",
+      "why": "鉴定事项、检材、由谁申请；无出处的须写清为什么列为待处理",
+      "_type": "jurisdiction／party／expert／evidence_deadline／preservation／other（不得写到庭、送达、释明——本层只审证据卷宗）",
+      "_status": "todo 需要处理／done 已处理／na 无需处理"
+    }
+  ],
+  "admissibility_review": [
+    {
+      "evidence_id": "E01",
+      "authenticity": {
+        "status": "undisputed",
+        "_status": "undisputed 无争议／disputed 有争议／questionable 存疑／na 不适用（诉讼文书标 na）",
+        "issue_id": null,
+        "_issue_id": "status 为 disputed 时挂真实性争点号；questionable 不挂争点时须写 note 说明为何不构成争点",
+        "note": ""
+      },
+      "legality": {
+        "status": "ok",
+        "_status": "ok 合法／questionable 存疑／inadmissible 应排除／na 不适用",
+        "ground": "none",
+        "_ground": "none／illegal_obtainment 非法取证／form_irregular 形式不合／no_original 无法核对原件／other。存疑或应排除时不得为 none",
+        "note": "存疑或应排除时必填：问题在哪、影响如何"
+      },
+      "relevance": {
+        "status": "relevant",
+        "_status": "relevant 有关／irrelevant 无关／unclear 存疑／na 不适用",
+        "note": "无关或存疑时必填：为什么与待证事实无关或关联不明"
+      }
+    }
+  ]
+}
